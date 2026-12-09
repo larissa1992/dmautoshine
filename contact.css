@@ -1,0 +1,82 @@
+/* =================================
+   1. ROOT VARIABLES
+================================= */
+
+:root {
+    --bg: #00091f;
+    --bg2: #000b2b;
+    --card: #071a45;
+    --card2: #0a2358;
+    --line: rgba(120, 170, 255, .18);
+    --blue: #2f7bff;
+    --ice: #9fd0ff;
+    --ice2: #cfe5ff;
+    --txt: #e9f1ff;
+    --mut: #9db3da;
+    --ink: #06143a;
+    --ink2: #3d5282;
+    --line-l: #d9e5ff;
+    --blue2: #1f5fe0;
+    --r: 20px;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+
+}
+
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.light {
+    background: #fff;
+}
+.stack {
+    border-radius: 36px 36px 0 0;
+    margin-top: -36px;
+    padding-top: calc(clamp(60px, 7.5vw, 100px) + 36px);
+}
+.sec {
+    padding: clamp(60px, 7.5vw, 100px) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-section {
+    color: var(--ink);
+    margin:10px 20px;
+    background: #fff;
+    border: 1px solid var(--line-l);
+    border-radius: 30px;
+    padding: clamp(22px, 4vw, 44px);
+    box-shadow: 0 40px 90px -40px rgba(20, 70, 200, .35);
+}
+
+.sec>.wrap {
+    position: relative;
+    z-index: 1;
+}
+.sec h2, .sec h3 {
+    text-wrap:balance;
+}
+.fgrid {
+    display: grid;
+    gap: 16px;
+}
+.fld {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.fld label {
+    font: 600 .88rem Inter;
+    color: var(--ink);
+}
+
+@media (min-width: 640px) {
+    .fgrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

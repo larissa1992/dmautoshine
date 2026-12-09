@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kontakt os | DM Autoshine</title>
+
+    <meta name="description" content="Kontakt DM Autoshine og book professionel bilpleje i København og på Sjælland.">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Contact page stylesheet -->
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+   <header class="bar sc" id="bar">    
+        <div class="wrap bar-in">
+            <!--Logo-->
+                <a class = "brand" href="index.html" aria-label="D.M. Autoshine - forside">
+                    <img src="images/logo.png" alt="D.M. Autoshine logo" width="48" height="48">  
+                    <span><b style="color: var(--ice)">D.M.</b> Autoshine</span>
+                </a>
+            
+            <!--Navigation-->
+            <nav class="nav" id="nav" aria-label="Hovednavigation">
+                    <li><a href="#priser">Priser</a></li>
+                    <li><a href="gallery.html">Galleri</a></li>
+                    <li><a href="contact.html" class="nav-cta">Book tid</a></li>
+            </nav>    
+            <!--Burger button-->
+            <button class="burger" id="burger" aria-label="Åbn menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+   </header>
+   
+
+    <main class="hero">
+        <section class="contact-section sec light stack">
+
+            <div class="contact-container">
+
+                <!-- Contact form heading -->
+                <div class="contact-header">
+
+                    <p class="eyebrow">
+                        KONTAKT OS
+                    </p>
+
+                    <h2>
+                        Klar til en bil, der ser
+                        <span class="gradient-text">ud som ny?</span>
+                    </h2>
+
+                    <p class="sub">
+                        Udfyld formularen, så vender vi tilbage med pris og tid.
+                        Du kan også ringe eller skrive direkte.
+                    </p>
+
+                </div>
+
+                <!-- Contact form  -->
+                 <form id="cform" novalidate>
+                    <div class="fgrid">
+                        <div class="fld bad">
+                            <label for="f-name">Navn</label>
+                            <input id="f-name" name="fname" type="text" autocomplete="name" placeholder="Dit navn" required>
+                            <span class="error" id="f-name-error"></span>
+                        </div>
+                    <div class="fld">
+                        <label for="f-phone">Telefon</label>
+                        <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="fx 28 71 13 51" required>
+                        <span class="error" data-for="f-phone"></span>
+                    </div>
+                    <div class="fld">
+                        <label for="f-mail">E-mail</label>
+                        <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="navn@eksempel.dk" required>
+                        <span class="err" data-for="f-mail"></span>
+                    </div>
+                      <div class="fld">
+                        <label for="f-city">Adresse / by</label>
+                        <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="fx. Gildbrostien 2, Ishøj" required>
+                        <span class="err" data-for="f-city"></span>
+                    </div>
+                      <div class="fld">
+                        <label for="f-type">Biltype</label>
+                        <select id="f-type" name="type" autocomplete="off" required>
+                            <option value="">Vælg biltype</option>
+                            <option value="personbil">Personbil</option>
+                            <option value="varebil">Varebil/Stor bil</option>
+                            <option value="suv">SUV/ MPV</option>
+                        </select>
+                        <span class="error" data-for="f-type">Udfyld venligst biltypen</span>
+                    </div>
+                      <div class="fld">
+                        <label for="f-model">Bilmærke/ model</label>
+                        <input id="f-model" name="model" type="text" autocomplete="off" placeholder="fx. Toyota Yaris" required>
+                        <span class="error" data-for="f-model">Udfyld venligst bilmærke og model</span>
+                    </div>
+                    <div class="fld wide">
+                        <label for="f-svc">Ønsket ydelse</label>
+                        <textarea id="f-svc" name="service" placeholder="Beskriv din ønskede ydelse..." required></textarea>
+                        <span class="error" data-for="f-svc">Udfyld venligst din ønskede ydelse</span>
+                    </div>
+                    </div>    
+
+                 </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Copy your existing footer from index.html -->
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
