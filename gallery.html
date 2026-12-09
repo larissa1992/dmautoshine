@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galleri | D.M. Autoshine</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="js/script.js"></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="bar sc">
+
+        <div class="wrap bar-in">
+
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="D.M. Autoshine logo"
+                     width="48" height="48">
+
+                <span><b style="color: var(--ice)">D.M.</b> Autoshine</span>
+            </a>
+
+            <nav class="nav">
+                <li><a href="index.html#priser">Priser</a></li>
+                <li><a href="gallery.html">Galleri</a></li>
+                <li><a href="index.html#contact">Book tid</a></li>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- GALLERY HERO -->
+    <main style="background-color: var(--bg); padding: 10px 20px;">
+
+        <section class="gallery-hero">
+
+            <p class="eyebrow">
+            Gallery
+            </p>
+
+            <h1> Fra 
+                <span class="gradient-text">værkstedet</span>
+            </h1>
+
+            <p class="gallery-description sub-p">
+                Billeder fra Instagram <a href="https://www.instagram.com/d.m.autoshine/" target="_blank" rel="noopener noreferrer">@d.m.autoshine</a>. Flere før/efter-billeder kommer på siden.
+            </p>
+
+        </section>
+
+
+        <!-- GALLERY -->
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="images/gallery/van.heic" alt="Professionel bilpleje">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/van_wash.jpeg" alt="Van vask">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/after_wash.jpeg" alt="Van vask">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/before_door.jpg" alt="Rengøring af bil">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/after_door.jpg" alt="Detaljering af læderrat">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/before_board.jpg" alt="Bilpolering">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/after_board.jpg" alt="Rengøring af fælge">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/before_interior.jpg" alt="Professionel detailing">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery/after_interior.jpg" alt="Bilpleje resultat">
+            </div>
+
+        </div>
+        <!-- LIGHTBOX -->
+
+        <div class="lightbox" id="lightbox">
+
+            <button class="lightbox-close" aria-label="Luk">
+                &times;
+            </button>
+
+            <button class="lightbox-arrow prev" aria-label="Forrige billede">
+                &#10094;
+            </button>
+
+            <img class="lightbox-image" id="lightbox-image" src="" alt="">
+
+            <button class="lightbox-arrow next" aria-label="Næste billede">
+                &#10095;
+            </button>
+
+            <div class="lightbox-counter" id="lightbox-counter"></div>
+
+        </div>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="gallery-cta">
+
+            <h2>Klar til at give din bil lidt ekstra kærlighed?</h2>
+
+            <a href="index.html#contact" class="btn">
+                Book tid
+            </a>
+
+        </section>
+
+    </main>
+
+
+</body>
+</html>

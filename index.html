@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galleri | D.M. Autoshine</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+
+</head>
+<body  >
+    <header class="bar sc" id="bar">    
+        <div class="wrap bar-in">
+            <!--Logo-->
+                <a class = "brand" href="#top" aria-label="D.M. Autoshine - forside">
+                    <img src="images/logo.png" alt="D.M. Autoshine logo" width="48" height="48">  
+                    <span><b style="color: var(--ice)">D.M.</b> Autoshine</span>
+                </a>
+            
+            <!--Navigation-->
+            <nav class="nav" id="nav" aria-label="Hovednavigation">
+                    <li><a href="#priser">Priser</a></li>
+                    <li><a href="gallery.html">Galleri</a></li>
+                    <li><a href="#contact" class="nav-cta">Book tid</a></li>
+            </nav>    
+            <!--Burger button-->
+            <button class="burger" id="burger" aria-label="Åbn menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="hero">
+        <p class="eyebrow">
+             <span class="dot"></span>
+            MOBIL BILPLEJE – KØBENHAVN & SJÆLLAND
+        </p>
+        <h1>D.M. <span class="gradient-text">Autoshine</span></h1>
+        <h3>Detaljer, der matcher.</h3>
+        <p>Vi kommer til dig med professionelt udstyr og kvalitetsprodukter - så din bil bliver som ny.</p >
+        <div class="container-buttons ">
+            <button class="btn" > Beregn din pris </button>
+            <button class="btn ghost"> Ring +45 28 71 13 51 </button>
+        </div>
+    </div>
+
+
+ <script>
+    const burger = document.getElementById("burger");
+    const nav = document.getElementById("nav");
+
+    burger.addEventListener("click", () => {
+
+    const isOpen = burger.getAttribute("aria-expanded") === "true";
+
+    burger.classList.toggle("active", !isOpen);
+    nav.classList.toggle("open", !isOpen);
+
+    burger.setAttribute("aria-expanded", !isOpen);
+    burger.setAttribute("aria-label", isOpen ? "Åbn menu" : "Luk menu");});
+</script>
+
+</body>
+</html>

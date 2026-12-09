@@ -1,0 +1,823 @@
+
+/* =================================
+   1. ROOT VARIABLES
+================================= */
+
+:root {
+    --bg: #00091f;
+    --bg2: #000b2b;
+    --card: #071a45;
+    --card2: #0a2358;
+    --line: rgba(120, 170, 255, .18);
+    --blue: #2f7bff;
+    --ice: #9fd0ff;
+    --ice2: #cfe5ff;
+    --txt: #e9f1ff;
+    --mut: #9db3da;
+    --r: 20px;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* =================================
+   2. GENERAL STYLING
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    font-family: Inter, system-ui, sans-serif;
+    color: white;
+    background-image: url("images/download.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* =================================
+   3. ANIMATIONS
+================================= */
+
+@keyframes ping {
+    0% {
+        box-shadow: 0 0 0 0 rgba(77, 163, 255, .7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(77, 163, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(77, 163, 255, 0);
+    }
+}
+
+
+/* =================================
+   4. HEADER / NAVIGATION BAR
+================================= */
+
+.bar {
+    inset: 0 0 auto;
+    z-index: 50;
+    width: 100%;
+
+    transition: background .3s, box-shadow .3s, backdrop-filter .3s;
+}
+
+.bar.sc {
+    background: rgba(0, 9, 31, .95);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--line);
+}
+
+.bar.wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-inline: 20px;
+}
+
+.bar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+}
+
+.sub-p {
+    color: var(--mut);
+    margin-top: 14px;
+   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+
+}
+.sub-p a{
+    color: var(--ice);
+    text-decoration: none;
+}
+/* =================================
+   5. BRAND / LOGO
+================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--txt);
+}
+
+.brand img {
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 6px 20px rgba(47, 123, 255, .25);
+}
+
+
+/* =================================
+   6. DESKTOPNAVIGATION 
+================================= */
+
+.nav {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 20px;
+}
+.nav li {
+    list-style: none;
+}
+
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--mut);
+    padding: 10px 16px;
+    white-space: nowrap;
+    border-radius: 10px;
+    transition: color .2s, background .2s;
+}
+
+.nav a:hover {
+    color: var(--ice2);
+    background: rgba(120, 170, 255, .08);
+}
+
+.nav li:last-child a {
+    background: linear-gradient(135deg, #2f7bff, #5aa6ff);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(47, 123, 255, .25);
+}
+
+.nav li:last-child a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(47, 123, 255, .4);
+}
+
+
+/* =================================
+   7. BURGER MENU
+================================= */
+
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    flex: none;
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--line);
+    background: rgba(7, 26, 69, .6);
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: transform .3s var(--ease), opacity .3s;
+}
+
+.burger:hover {
+    background: #102344;
+    border-color: rgba(120, 160, 220, .5);
+}
+
+/* Burger animation */
+
+.burger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+
+/* =================================
+   8. Hero
+================================= */
+.hero {
+    margin:20px 80px;
+}
+h1 {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: clamp(3rem, 8vw, 6.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+
+    margin-top: 0;
+    margin-bottom: 8px;
+
+    white-space: nowrap;
+
+    text-shadow: 0 4px 50px rgba(0, 9, 31, .7);
+}
+
+h1 .gradient-text {
+    display: inline;
+    font-size: inherit;
+    font-weight: 800;
+
+    background: linear-gradient(
+        90deg,
+        #4d92ff,
+        #a9d6ff 60%,
+        #e4f1ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* =================================
+   9. EYEBROW / STATUS INDICATOR
+================================= */
+
+.eyebrow {
+    font-family: Verdana, sans-serif;
+    color: var(--ice);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: inline-flex;
+    gap: 10px;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    align-items: center;
+}
+
+.eyebrow .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #4da3ff;
+
+    box-shadow: 0 0 0 0 rgba(77, 163, 255, .7);
+    animation: ping 2s infinite;
+}
+
+
+/* =================================
+   10. BUTTONS
+================================= */
+
+button {
+    color: #fff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 24px;
+
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: .98rem;
+
+    text-decoration: none;
+    border: 1px solid transparent;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s var(--ease),
+        box-shadow .25s,
+        background .25s;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:not(.ghost) {
+    background: linear-gradient(135deg, #2f7bff, #5aa6ff);
+    box-shadow: 0 10px 30px rgba(47, 123, 255, .35);
+}
+
+.ghost {
+    background: rgba(120, 170, 255, .08);
+    border-color: var(--line);
+    color: var(--txt);
+}
+
+
+/* =================================
+   11. MOBILE NAVIGATION
+================================= */
+
+@media (max-width: 860px) {
+
+    .bar-in {
+        justify-content: space-between;
+    }
+    .burger {
+        display:flex;
+        margin-left:auto;
+    }
+
+    .nav {
+        position: fixed;
+        inset: 68px 0 auto;
+
+        display: block;
+
+        width: 100%;
+
+        background: rgba(0, 9, 31, .97);
+        backdrop-filter: blur(14px);
+
+        padding: 14px 20px 22px;
+
+        border-bottom: 1px solid var(--line);
+
+        transform: translateY(-12px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity .3s var(--ease),
+            transform .3s var(--ease),
+            visibility .3s;
+    }
+
+  .nav li {
+        width: 100%;
+    }
+
+    .nav a {
+        display: flex;
+        width: 100%;
+        padding: 14px 12px;
+    }
+
+    .nav li:last-child a {
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    /* Navigation opens when burger is clicked */
+
+    .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
+
+/* =================================
+   12. DESKTOP BURGER VISIBILITY
+================================= */
+
+@media (min-width: 861px) {
+
+    .burger {
+        display: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: clamp(2.4rem, 9vw, 3.5rem);
+        white-space: normal;
+    }
+}
+
+
+
+
+/* =========================================
+   13. GALLERY SECTION
+========================================= */
+
+.gallery-hero {
+    width: min(1200px, 100% - 40px);
+    margin-inline: auto;
+    padding: 100px 0;
+}
+
+.gallery-section {
+    width: min(1200px, 100% - 40px);
+    margin-inline: auto;
+    padding: 100px 0;
+}
+
+
+/* Gallery heading */
+
+.gallery-header {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.gallery-header h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 0 0 15px;
+    line-height: 1.1;
+}
+
+.gallery-description {
+    color: var(--mut);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 20px auto;
+}
+
+
+/* =========================================
+   14. GALLERY GRID
+========================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* Individual gallery items */
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 1 / 1;
+
+    background: var(--card);
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+
+/* Gallery images */
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform .5s var(--ease);
+}
+
+
+/* Hover effect */
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+
+/* =========================================
+   15. GALLERY FOOTER
+========================================= */
+
+.gallery-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+
+/* =========================================
+   16. LIGHTBOX
+========================================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 80px;
+
+    background: rgba(0, 5, 20, .94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .3s ease,
+        visibility .3s ease;
+}
+
+
+/* Lightbox active state */
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* Main image */
+
+.lightbox-image {
+    display: block;
+
+    max-width: 100%;
+    max-height: 82vh;
+
+    object-fit: contain;
+
+    border-radius: 14px;
+
+    box-shadow: 0 15px 60px rgba(0, 0, 0, .5);
+
+    transform: scale(.95);
+
+    transition: transform .3s ease;
+}
+
+.lightbox.active .lightbox-image {
+    transform: scale(1);
+}
+
+
+/* =========================================
+   17. LIGHTBOX CLOSE BUTTON
+========================================= */
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: rgba(7, 26, 69, .7);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    color: white;
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        color .2s,
+        background .2s,
+        transform .2s;
+}
+
+.lightbox-close:hover {
+    color: var(--ice);
+    background: var(--card2);
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   18. LIGHTBOX NAVIGATION ARROWS
+========================================= */
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    border: 1px solid var(--line);
+
+    background: rgba(7, 26, 69, .8);
+
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        transform .2s;
+}
+
+.lightbox-arrow:hover {
+    background: var(--blue);
+}
+
+.lightbox-arrow.prev {
+    left: 25px;
+}
+
+.lightbox-arrow.next {
+    right: 25px;
+}
+
+
+/* =========================================
+   19. LIGHTBOX IMAGE COUNTER
+========================================= */
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+
+    color: var(--mut);
+    font-size: .9rem;
+    letter-spacing: .1em;
+}
+
+
+/* =========================================
+   20. RESPONSIVE GALLERY
+========================================= */
+
+@media (max-width: 860px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .gallery-section {
+        padding: 70px 0;
+        width: calc(100% - 32px);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery-header {
+        margin-bottom: 30px;
+    }
+
+    .gallery-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .gallery-item {
+        border-radius: 12px;
+    }
+
+}
+
+
+/* =========================================
+   21. RESPONSIVE LIGHTBOX
+========================================= */
+
+@media (max-width: 600px) {
+
+    .lightbox {
+        padding: 60px 15px;
+    }
+
+    .lightbox-image {
+        max-width: 100%;
+        max-height: 75vh;
+        border-radius: 10px;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .lightbox-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .lightbox-arrow.prev {
+        left: 8px;
+    }
+
+    .lightbox-arrow.next {
+        right: 8px;
+    }
+
+    .lightbox-counter {
+        bottom: 15px;
+    }
+
+}
+
+
+/* ==============================
+   CALL TO ACTION
+============================== */
+
+.gallery-cta {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.gallery-cta h2 {
+    color: var(--txt);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 800px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-hero {
+        padding-top: 120px;
+    }
+
+}
