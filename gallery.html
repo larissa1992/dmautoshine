@@ -8,7 +8,7 @@
     <title>Galleri | D.M. Autoshine</title>
 
     <link rel="stylesheet" href="style.css">
-    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="gallery.css">
 
 </head>
 
@@ -29,7 +29,7 @@
             <nav class="nav">
                 <li><a href="index.html#priser">Priser</a></li>
                 <li><a href="gallery.html">Galleri</a></li>
-                <li><a href="index.html#contact">Book tid</a></li>
+                <li><a href="contact.html#kontakt">Book tid</a></li>
             </nav>
 
         </div>
@@ -38,100 +38,305 @@
 
 
     <!-- GALLERY HERO -->
-    <main style="background-color: var(--bg); padding: 10px 20px;">
+    <!-- =================================
+     GALLERY SECTION
+================================= -->
 
-        <section class="gallery-hero">
+<section class="gallery-section" id="galleri">
 
-            <p class="eyebrow">
-            Gallery
+    <div class="wrap">
+
+        <!-- SECTION HEADING -->
+
+        <div class="gallery-heading">
+
+            <p class="eyebrow">VORES ARBEJDE</p>
+
+            <h2>Se forskellen.</h2>
+
+            <p>
+                Professionel bilpleje med synlige resultater.
+                Se transformationen fra før til efter.
             </p>
 
-            <h1> Fra 
-                <span class="gradient-text">værkstedet</span>
-            </h1>
-
-            <p class="gallery-description sub-p">
-                Billeder fra Instagram <a href="https://www.instagram.com/d.m.autoshine/" target="_blank" rel="noopener noreferrer">@d.m.autoshine</a>. Flere før/efter-billeder kommer på siden.
-            </p>
-
-        </section>
+        </div>
 
 
-        <!-- GALLERY -->
+        <!-- PROJECT GRID -->
+
         <div class="gallery-grid">
 
-            <div class="gallery-item">
-                <img src="images/gallery/van.heic" alt="Professionel bilpleje">
-            </div>
 
-            <div class="gallery-item">
-                <img src="images/gallery/van_wash.jpeg" alt="Van vask">
-            </div>
+            <!-- =================================
+                 PROJECT 1: MERCEDES SPRINTER
+            ================================== -->
 
-            <div class="gallery-item">
-                <img src="images/gallery/after_wash.jpeg" alt="Van vask">
-            </div>
+            <article class="project-card">
 
-            <div class="gallery-item">
-                <img src="images/gallery/before_door.jpg" alt="Rengøring af bil">
-            </div>
+                <div class="project-slider">
 
-            <div class="gallery-item">
-                <img src="images/gallery/after_door.jpg" alt="Detaljering af læderrat">
-            </div>
+                    <!-- BEFORE -->
 
-            <div class="gallery-item">
-                <img src="images/gallery/before_board.jpg" alt="Bilpolering">
-            </div>
+                    <div class="project-slide active">
 
-            <div class="gallery-item">
-                <img src="images/gallery/after_board.jpg" alt="Rengøring af fælge">
-            </div>
+                        <img
+                            src="images/gallery/van.heic"
+                            alt="Mercedes Sprinter før rengøring"
+                        >
+                    </div>
 
-            <div class="gallery-item">
-                <img src="images/gallery/before_interior.jpg" alt="Professionel detailing">
-            </div>
 
-            <div class="gallery-item">
-                <img src="images/gallery/after_interior.jpg" alt="Bilpleje resultat">
-            </div>
+                    <!-- DURING WASHING -->
+
+                    <div class="project-slide">
+
+                        <img
+                            src="images/gallery/van_wash.jpeg"
+                            alt="Mercedes Sprinter under vask"
+                        >
+                    </div>
+
+
+                    <!-- AFTER -->
+
+                    <div class="project-slide">
+
+                        <img
+                            src="images/gallery/after_wash.jpeg"
+                            alt="Mercedes Sprinter efter rengøring"
+                        >
+                    </div>
+                    <!--Front grille before-->
+                    <div class="project-slide">
+
+                        <img
+                            src="images/gallery/front_grille_before_cleaning.jpeg"
+                            alt="Mercedes Sprinter før rengøring"
+                        >
+                    </div>
+                    <!--Front grille after-->
+                    <div class="project-slide">
+
+                        <img
+                            src="images/gallery/front grille after cleaning.jpeg"
+                            alt="Mercedes Sprinter efter rengøring"
+                        >
+                    </div>
+
+
+                    <!-- PREVIOUS BUTTON -->
+
+                    <button
+                        class="slider-arrow prev"
+                        type="button"
+                        aria-label="Forrige billede"
+                    >
+                        &#10094;
+                    </button>
+
+
+                    <!-- NEXT BUTTON -->
+
+                    <button
+                        class="slider-arrow next"
+                        type="button"
+                        aria-label="Næste billede"
+                    >
+                        &#10095;
+                    </button>
+
+
+                    <!-- IMAGE COUNTER -->
+
+                    <div class="slide-counter">
+
+                        <span class="current-slide">01</span>
+
+                        <span>/</span>
+
+                        <span class="total-slides">05</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT DETAILS -->
+
+                <div class="project-info">
+
+                    <div class="project-description">
+
+                        <span class="project-category">
+                            UDVENDIG BILPLEJE
+                        </span>
+
+                        <h3>Mercedes-Benz Sprinter</h3>
+
+                        <p>
+                            Grundig udvendig rengøring med fokus
+                            på at genskabe bilens rene og flotte finish.
+                        </p>
+
+                    </div>
+
+
+                    <!-- NAVIGATION DOTS -->
+
+                    <div class="slider-dots">
+
+                        <button
+                            class="dot active"
+                            type="button"
+                            aria-label="Før"
+                        ></button>
+
+                        <button
+                            class="dot"
+                            type="button"
+                            aria-label="Under vask"
+                        ></button>
+
+                        <button
+                            class="dot"
+                            type="button"
+                            aria-label="Efter"
+                        ></button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================
+                 PROJECT 2: MERCEDES INTERIOR
+            ================================== -->
+
+            <article class="project-card">
+
+                <div class="project-slider">
+
+                    <!-- BEFORE -->
+
+                    <div class="project-slide active">
+
+                        <img
+                            src="images/gallery/before_interior.webp"
+                            alt="Mercedes interiør før rengøring"
+                        >
+
+                        <span class="stage-label">FØR</span>
+
+                    </div>
+
+
+                    <!-- AFTER -->
+
+                    <div class="project-slide">
+
+                        <img
+                            src="images/gallery/after_interior.webp"
+                            alt="Mercedes interiør efter rengøring"
+                        >
+
+                        <span class="stage-label">EFTER</span>
+
+                    </div>
+
+
+                    <!-- PREVIOUS BUTTON -->
+
+                    <button
+                        class="slider-arrow prev"
+                        type="button"
+                        aria-label="Forrige billede"
+                    >
+                        &#10094;
+                    </button>
+
+
+                    <!-- NEXT BUTTON -->
+
+                    <button
+                        class="slider-arrow next"
+                        type="button"
+                        aria-label="Næste billede"
+                    >
+                        &#10095;
+                    </button>
+
+
+                    <!-- IMAGE COUNTER -->
+
+                    <div class="slide-counter">
+
+                        <span class="current-slide">01</span>
+
+                        <span>/</span>
+
+                        <span class="total-slides">02</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT DETAILS -->
+
+                <div class="project-info">
+
+                    <div class="project-description">
+
+                        <span class="project-category">
+                            INDVENDIG BILPLEJE
+                        </span>
+
+                        <h3>Mercedes-Benz Interiør</h3>
+
+                        <p>
+                            Grundig indvendig rengøring af sæder,
+                            instrumentbræt, paneler og gulvmåtter.
+                        </p>
+
+                    </div>
+
+
+                    <!-- NAVIGATION DOTS -->
+
+                    <div class="slider-dots">
+
+                        <button
+                            class="dot active"
+                            type="button"
+                            aria-label="Før"
+                        ></button>
+
+                        <button
+                            class="dot"
+                            type="button"
+                            aria-label="Efter"
+                        ></button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
 
         </div>
-        <!-- LIGHTBOX -->
 
-        <div class="lightbox" id="lightbox">
+    </div>
 
-            <button class="lightbox-close" aria-label="Luk">
-                &times;
-            </button>
-
-            <button class="lightbox-arrow prev" aria-label="Forrige billede">
-                &#10094;
-            </button>
-
-            <img class="lightbox-image" id="lightbox-image" src="" alt="">
-
-            <button class="lightbox-arrow next" aria-label="Næste billede">
-                &#10095;
-            </button>
-
-            <div class="lightbox-counter" id="lightbox-counter"></div>
-
-        </div>
+</section>
 
 
-        <!-- CALL TO ACTION -->
-        <section class="gallery-cta">
+<script src="gallery.js"></script>
 
-            <h2>Klar til at give din bil lidt ekstra kærlighed?</h2>
-
-            <a href="index.html#contact" class="btn">
-                Book tid
-            </a>
-
-        </section>
-
-    </main>
+   
 
 
 </body>

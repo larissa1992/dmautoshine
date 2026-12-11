@@ -1,82 +1,600 @@
+```css
 /* =================================
    1. ROOT VARIABLES
 ================================= */
 
-:root {
-    --bg: #00091f;
-    --bg2: #000b2b;
-    --card: #071a45;
-    --card2: #0a2358;
-    --line: rgba(120, 170, 255, .18);
-    --blue: #2f7bff;
-    --ice: #9fd0ff;
-    --ice2: #cfe5ff;
-    --txt: #e9f1ff;
-    --mut: #9db3da;
-    --ink: #06143a;
-    --ink2: #3d5282;
-    --line-l: #d9e5ff;
-    --blue2: #1f5fe0;
-    --r: 20px;
-    --ease: cubic-bezier(.2, .8, .2, 1);
+/*
+   Central design system for the website.
 
+   These variables allow you to change the
+   website's colours, border radius and
+   animation behaviour in one place.
+*/
+
+:root {
+    --bg: #00091f;          /* Main dark background */
+    --bg2: #000b2b;         /* Secondary dark background */
+
+    --card: #071a45;        /* Dark card background */
+    --card2: #0a2358;       /* Secondary card background */
+
+    --line: rgba(120, 170, 255, .18); /* Subtle borders */
+
+    --blue: #2f7bff;        /* Primary blue */
+    --ice: #9fd0ff;         /* Light blue */
+    --ice2: #cfe5ff;        /* Very light blue */
+
+    --txt: #e9f1ff;         /* Main light text */
+    --mut: #9db3da;         /* Muted text */
+
+    --ink: #06143a;         /* Dark text on white backgrounds */
+    --ink2: #3d5282;        /* Secondary dark text */
+
+    --line-l: #d9e5ff;      /* Light border */
+
+    --blue2: #1f5fe0;       /* Darker blue */
+
+    --r: 20px;              /* Standard border radius */
+
+    --ease: cubic-bezier(.2, .8, .2, 1); /* Animation easing */
 }
 
 
+/* =================================
+   2. GLOBAL RESET
+================================= */
+
+/*
+   Applies to every HTML element.
+
+   box-sizing: border-box makes padding
+   and borders count inside the element's width.
+
+   margin and padding remove browser defaults.
+*/
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+ul{
+    list-style: none;
+}
+
+/* =================================
+   3. GENERAL SECTION STYLES
+================================= */
+
+/*
+   .light
+
+   Gives sections a white background.
+   Used by the contact section.
+*/
+
 .light {
     background: #fff;
 }
+
+
+/*
+   .stack
+
+   Creates the overlapping section effect.
+   Rounded top corners and additional top spacing.
+
+   IMPORTANT:
+   Check its padding against .contact-section.
+*/
+
 .stack {
     border-radius: 36px 36px 0 0;
     margin-top: -36px;
+
     padding-top: calc(clamp(60px, 7.5vw, 100px) + 36px);
 }
+
+
+/*
+   .sec
+
+   General section container.
+
+   clamp() makes vertical padding responsive.
+   position: relative allows positioned children.
+   overflow: hidden prevents content escaping.
+*/
+
 .sec {
     padding: clamp(60px, 7.5vw, 100px) 0;
     position: relative;
     overflow: hidden;
 }
 
+
+/*
+   .contact-section
+
+   Main white contact card containing
+   the form and contact information.
+
+   Creates the rounded white container
+   with a subtle blue shadow.
+*/
+
 .contact-section {
     color: var(--ink);
-    margin:10px 20px;
+
+    margin: 10px 20px;
+
+    background: #fff;
+
+    border: 1px solid var(--line-l);
+
+    border-radius: 30px;
+
+    padding: clamp(22px, 4vw, 44px);
+
+    box-shadow: 0 40px 90px -40px rgba(20, 70, 200, .35);
+}
+
+
+/* =================================
+   4. HEADER / NAVIGATION
+================================= */
+
+/*
+   .bar-in
+
+   Inner navigation container.
+
+   Aligns logo, navigation links
+   and burger menu horizontally.
+*/
+
+.bar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+}
+
+
+/* =================================
+   5. MAIN CONTAINERS
+================================= */
+
+/*
+   .wrap
+
+   General content wrapper.
+
+   Maximum width: 1160px.
+   Keeps content centred on the page.
+*/
+
+.wrap {
+    width: min(1160px, 100% - 40px);
+    margin-inline: auto;
+}
+
+
+/*
+   .sec > .wrap
+
+   Gives direct children of .sec
+   a higher stacking position.
+
+   Useful when decorative backgrounds
+   or pseudo-elements are present.
+*/
+
+.sec > .wrap {
+    position: relative;
+    z-index: 1;
+}
+.js .rv.in {
+    opacity: 1;
+    transform: none;
+}
+/*
+   .kontakt-in
+
+   Main contact page layout.
+
+   Contains two elements:
+
+   1. .k-form  (contact form)
+   2. .k-side  (contact information)
+
+   Desktop: two columns.
+   Mobile: one column.
+*/
+
+.kontakt-in {
+    display: grid;
+    gap: 26px;
+    align-items: start;
+}
+.k-form {
     background: #fff;
     border: 1px solid var(--line-l);
     border-radius: 30px;
     padding: clamp(22px, 4vw, 44px);
     box-shadow: 0 40px 90px -40px rgba(20, 70, 200, .35);
 }
+.k-form .sub {
+    margin-bottom: 22px;
+}
+.light .sub, .light .fine {
+    color: var(--ink2);
+}
 
-.sec>.wrap {
-    position: relative;
-    z-index: 1;
+
+/*
+   .sec h2 and .sec h3
+
+   Balances heading line breaks.
+
+   Helps headings look more visually
+   balanced instead of breaking awkwardly.
+*/
+
+.sec h2,
+.sec h3 {
+    text-wrap: balance;
 }
-.sec h2, .sec h3 {
-    text-wrap:balance;
-}
+
+
+/* =================================
+   6. CONTACT FORM
+================================= */
+
+/*
+   .fgrid
+
+   Grid container for all form fields.
+
+   Each field occupies one column by default.
+   On larger screens it becomes two columns.
+*/
+
 .fgrid {
     display: grid;
     gap: 16px;
 }
+
+
+/*
+   .fld
+
+   Individual form field wrapper.
+
+   Used around:
+   - Name
+   - Phone
+   - Email
+   - Address
+   - Car type
+   - Car model
+   - Service
+   - Date
+   - Time
+   - Message
+
+   Flex direction stacks label,
+   input and error message vertically.
+*/
+
 .fld {
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
+.fld input, .fld select, .fld textarea
+ {
+    width: 100%;
+    font: 1rem Inter;
+    color: var(--ink);
+    background: #f7faff;
+    border: 1.5px solid #cfdcf7;
+    border-radius: 14px;
+    padding: 14px 15px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 50px;
+}
+
+/*
+   .fld label
+
+   Styles labels above form inputs.
+*/
+
 .fld label {
     font: 600 .88rem Inter;
     color: var(--ink);
+    font-family: sans-serif;
+
 }
 
+
+/*
+   .wide
+
+   Makes selected form fields span
+   both columns of the grid.
+
+   Used for:
+   - Desired service
+   - Message
+
+   Without this rule, these fields
+   occupy only one column.
+*/
+
+.fgrid .wide {
+    grid-column: 1 / -1;
+}
+
+.fgrid .fine {
+    grid-column: 1 / -1;
+}
+
+.fgrid .submit {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+
+/* =================================
+   7. RIGHT CONTACT CARD
+================================= */
+
+/*
+   .k-side
+
+   Dark contact information card.
+
+   Contains:
+   - Heading
+   - Description
+   - Phone number
+   - WhatsApp link
+   - Instagram link
+   - CVR information
+*/
+
+.k-side {
+    border-radius: 30px;
+
+    padding: clamp(24px, 3vw, 34px);
+
+    color: #fff;
+
+    border: 1px solid rgba(159, 208, 255, .35);
+
+    box-shadow: 0 50px 100px -40px rgba(10, 50, 170, .7);
+
+    overflow: hidden;
+}
+.k-side .fine {
+    color: #a9c4f0;
+}
+
+/*
+   .k-side > p
+
+   Styles direct paragraph children
+   of the contact information card.
+
+   Used for the introductory text
+   and the service area description.
+*/
+
+.k-side > p {
+    color: var(--ice2);
+    margin: 6px 0 22px;
+}
+
+
+/*
+   .glowy.gl2
+
+   Creates the blue glowing background.
+
+   Combines multiple radial gradients
+   with a dark linear gradient.
+
+   Applied when an element has BOTH
+   classes: glowy and gl2.
+*/
+
+.glowy.gl2 {
+    background:
+        radial-gradient(
+            54% 44% at 10% 8%,
+            rgba(60, 140, 255, .42),
+            transparent 70%
+        ),
+
+        radial-gradient(
+            50% 46% at 100% 78%,
+            rgba(30, 90, 230, .4),
+            transparent 72%
+        ),
+
+        radial-gradient(
+            30% 26% at 55% 40%,
+            rgba(159, 208, 255, .14),
+            transparent 72%
+        ),
+
+        linear-gradient(
+            180deg,
+            #020b28,
+            #051a56 55%,
+            #020b28
+        );
+}
+
+
+/* =================================
+   8. CONTACT ICONS
+================================= */
+
+/*
+   .ki
+
+   Icon container for phone,
+   WhatsApp and Instagram.
+
+   Creates a 46x46px blue square
+   with rounded corners.
+*/
+
+.ki {
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #2f7bff, #6fb4ff);
+}
+
+
+/*
+   .ki svg
+
+   Controls SVG icons inside .ki.
+
+   Sets their size, colour and
+   stroke appearance.
+*/
+
+.ki svg {
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+
+    stroke: #fff;
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =================================
+   9. CONTACT LINKS
+================================= */
+
+/*
+   .kl a
+
+   Styles clickable contact links.
+
+   Used for:
+   - Phone
+   - WhatsApp
+   - Instagram
+
+   Flex aligns the icon and text horizontally.
+
+   Transition creates a smooth hover effect.
+*/
+
+.kl {
+    display: grid;
+    gap: 12px;
+}
+
+.kl a {
+    display: flex;
+
+    gap: 14px;
+    align-items: center;
+
+    padding: 14px;
+
+    color: #fff;
+    border-radius: 18px;
+
+    text-decoration: none;
+
+    background: rgba(255, 255, 255, .08);
+
+    border: 1px solid rgba(159, 208, 255, .25);
+
+    transition:
+        transform .3s var(--ease),
+        background .3s,
+        border-color .3s,
+        color .3s;
+}
+
+.kl li:hover a {
+    color: var(--ice);
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(159, 208, 255, .6);
+    cursor: pointer;
+}
+
+
+/* =================================
+   10. RESPONSIVE DESIGN
+================================= */
+
+/*
+   TABLET AND LARGER SCREENS
+   Minimum width: 640px
+
+   Changes the contact form
+   from one column to two columns.
+*/
+
 @media (min-width: 640px) {
+
     .fgrid {
         grid-template-columns: 1fr 1fr;
     }
+
 }
+
+
+/*
+   TABLET AND LARGER SCREENS
+   Minimum width: 768px
+
+   Places the form and contact card
+   next to each other.
+
+   The form receives 1.35 fractions
+   and the contact card receives .65.
+*/
+
+@media (min-width: 768px) {
+
+    .kontakt-in {
+        grid-template-columns: 1.35fr .65fr;
+    }
+
+    .k-side {
+        position: relative;
+        left: 15px;
+    }
+
+}
+
+
+
+

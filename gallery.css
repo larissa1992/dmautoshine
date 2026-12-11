@@ -1,0 +1,381 @@
+/* =================================
+   1. GALLERY SECTION
+================================= */
+
+.gallery-section {
+    padding: clamp(65px, 8vw, 110px) 0;
+    background: var(--bg);
+    color: var(--txt);
+}
+
+
+/* =================================
+   2. SECTION HEADING
+================================= */
+
+.gallery-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.gallery-heading h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin: 14px 0;
+    text-wrap: balance;
+}
+
+.gallery-heading > p:last-child {
+    color: var(--mut);
+    line-height: 1.7;
+}
+
+
+/* =================================
+   3. PROJECT GRID
+================================= */
+
+.gallery-grid {
+    display: grid;
+
+    /* Two equal columns */
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 28px;
+    align-items: start;
+}
+
+
+/* =================================
+   4. PROJECT CARD
+================================= */
+
+.project-card {
+    min-width: 0;
+    width: 100%;
+
+    background: var(--card);
+
+    border: 1px solid var(--line);
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 25px 60px -30px rgba(30, 100, 255, .4);
+}
+
+
+/* =================================
+   5. IMAGE SLIDER
+================================= */
+
+.project-slider {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    background: #020b28;
+}
+
+
+/* Individual slides */
+
+.project-slide {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .45s ease,
+        visibility .45s ease;
+}
+
+.project-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* Images */
+
+.project-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =================================
+   6. BEFORE / AFTER LABELS
+================================= */
+
+.stage-label {
+    position: absolute;
+
+    top: 20px;
+    left: 20px;
+
+    padding: 9px 16px;
+
+    background: rgba(0, 9, 31, .88);
+
+    color: white;
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    border-radius: 8px;
+
+    font-size: .75rem;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =================================
+   7. SLIDER ARROWS
+================================= */
+
+.slider-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    background: rgba(0, 9, 31, .8);
+
+    color: white;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    z-index: 2;
+
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+
+.slider-arrow:hover {
+    background: var(--blue);
+
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-arrow.prev {
+    left: 16px;
+}
+
+.slider-arrow.next {
+    right: 16px;
+}
+
+
+/* =================================
+   8. IMAGE COUNTER
+================================= */
+
+.slide-counter {
+    position: absolute;
+
+    right: 18px;
+    bottom: 18px;
+
+    display: flex;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    border-radius: 20px;
+
+    background: rgba(0, 9, 31, .85);
+
+    color: white;
+
+    font-size: .8rem;
+
+    z-index: 2;
+}
+
+.current-slide {
+    color: var(--ice);
+    font-weight: 700;
+}
+
+
+/* =================================
+   9. PROJECT INFORMATION
+================================= */
+
+.project-info {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 24px;
+}
+
+.project-description {
+    min-width: 0;
+}
+
+.project-category {
+    display: block;
+
+    color: var(--ice);
+
+    font-size: .72rem;
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    margin-bottom: 9px;
+}
+
+.project-info h3 {
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+
+    margin-bottom: 9px;
+
+    color: var(--txt);
+}
+
+.project-info p {
+    color: var(--mut);
+
+    font-size: .88rem;
+
+    line-height: 1.65;
+}
+
+
+/* =================================
+   10. SLIDER DOTS
+================================= */
+
+.slider-dots {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.3);
+
+    cursor: pointer;
+
+    transition:
+        width .3s ease,
+        background .3s ease;
+}
+
+.dot.active {
+    width: 24px;
+
+    background: var(--blue);
+}
+
+
+/* =================================
+   11. TABLET
+================================= */
+
+@media (max-width: 900px) {
+
+    .gallery-grid {
+        gap: 18px;
+    }
+
+    .project-info {
+        padding: 18px;
+    }
+
+    .slider-dots {
+        gap: 5px;
+    }
+
+}
+
+
+/* =================================
+   12. MOBILE
+================================= */
+
+@media (max-width: 640px) {
+
+    .gallery-section {
+        padding: 65px 0;
+    }
+
+    .gallery-heading {
+        margin-bottom: 35px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .project-slider {
+        aspect-ratio: 1 / 1;
+    }
+
+    .project-info {
+        padding: 22px;
+    }
+
+    .slider-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+}
