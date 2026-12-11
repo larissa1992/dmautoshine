@@ -20,6 +20,13 @@ document.querySelectorAll(".project-card").forEach(card => {
 
     const totalSlides = slides.length;
 
+    if (
+        totalSlides === 1 &&
+        !card.querySelector(".slider-arrow, .slide-counter, .slider-dots")
+    ) {
+        return;
+    }
+
 
     // Set total number of slides
 

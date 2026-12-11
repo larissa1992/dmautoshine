@@ -38,12 +38,19 @@
 .gallery-grid {
     display: grid;
 
-    /* Two equal columns */
+    /* Three equal columns */
 
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
-    align-items: start;
+    align-items: stretch;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.gallery-instagram {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
 }
 
 
@@ -84,7 +91,7 @@
 
     width: 100%;
 
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
 
     overflow: hidden;
 
@@ -120,7 +127,7 @@
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
 }
 
@@ -332,7 +339,9 @@
 @media (max-width: 900px) {
 
     .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
+
     }
 
     .project-info {
@@ -363,10 +372,6 @@
     .gallery-grid {
         grid-template-columns: 1fr;
         gap: 24px;
-    }
-
-    .project-slider {
-        aspect-ratio: 1 / 1;
     }
 
     .project-info {
