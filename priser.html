@@ -31,11 +31,24 @@
                 <span><b style="color: var(--ice)">D.M.</b> Autoshine</span>
             </a>
 
-            <nav class="nav">
+            <nav class="nav" id="nav" aria-label="Hovednavigation">
                 <li><a href="priser.html">Priser</a></li>
                 <li><a href="gallery.html">Galleri</a></li>
                 <li><a href="contact.html#kontakt">Book tid</a></li>
             </nav>
+
+            <button
+                class="burger"
+                id="burger"
+                type="button"
+                aria-label="Åbn menu"
+                aria-expanded="false"
+                aria-controls="nav"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
         </div>
 
@@ -62,8 +75,7 @@
         </h1>
 
         <p class="pricing-hero-text">
-            Professionel bilpleje med fokus på kvalitet,
-            detaljer og synlige resultater.
+            Professionel bilpleje med fokus på kvalitet,detaljer og synlige resultater.
             Vi kommer direkte til dig.
         </p>
 
@@ -73,15 +85,15 @@
         </a>
 
         <p class="pricing-note">
-            Priserne gælder personbiler.
-            SUV og MPV +200 kr.
-            Der kan tillægges kørselstillæg ved længere afstand.
+            Priserne gælder personbiler.SUV og MPV +200 kr. Der kan tillægges kørselstillæg ved længere afstand.
         </p>
 
     </div>
 
 </section>
 
+
+<div class="pricing-catalog">
 
 <!-- =================================
      INTERIOR PACKAGES
@@ -97,7 +109,7 @@
 
             <p>
                 Fra almindelig vedligeholdelse til
-                grundig dybderens af hele kabinen.
+                 grundig dybderens af hele kabinen.
             </p>
 
         </div>
@@ -636,6 +648,7 @@
 
 </section>
 
+</div>
 
 <!-- =================================
      FINAL CTA
@@ -657,7 +670,7 @@
         </p>
 
         <a href="contact.html" class="btn primary">
-            Book tid
+            Bestil tid
             <i class="arr"></i>
         </a>
 
@@ -671,7 +684,28 @@
 
 
 
-<script src="script.js"></script>
+<script>
+    const burger = document.getElementById("burger");
+    const nav = document.getElementById("nav");
+
+    burger.addEventListener("click", () => {
+        const isOpen = burger.getAttribute("aria-expanded") === "true";
+
+        burger.classList.toggle("active", !isOpen);
+        nav.classList.toggle("open", !isOpen);
+        burger.setAttribute("aria-expanded", String(!isOpen));
+        burger.setAttribute("aria-label", isOpen ? "Åbn menu" : "Luk menu");
+    });
+
+    nav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+            burger.classList.remove("active");
+            nav.classList.remove("open");
+            burger.setAttribute("aria-expanded", "false");
+            burger.setAttribute("aria-label", "Åbn menu");
+        }
+    });
+</script>
 
 </body>
 </html>

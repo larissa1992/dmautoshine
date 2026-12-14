@@ -6,7 +6,11 @@
 .pricing-hero {
     position: relative;
 
-    padding: 70px 24px 10px clamp(24px, 6vw, 72px);
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+    padding: 50px 24px 50px clamp(24px, 6vw, 72px);
 
     background:
         radial-gradient(
@@ -18,6 +22,28 @@
 
     color: var(--txt);
     
+}
+
+.pricing-hero > .wrap,
+.pricing-section > .wrap,
+.extras-section > .wrap,
+.pricing-cta > .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+}
+
+.pricing-catalog {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(47, 123, 255, .13),
+            transparent 58%
+        ),
+        linear-gradient(180deg, #071a45, #00091f);
+    color: var(--txt);
+    border-radius: 36px 36px 0 0;
+
 }
 
 .pricing-hero h1 {
@@ -45,7 +71,6 @@
 }
 
 .pricing-hero-text {
-    max-width: 550px;
 
     color: var(--mut);
 
@@ -58,13 +83,8 @@
 
 .pricing-note {
     margin-top: 30px;
-
     color: var(--mut);
-
     font-size: .85rem;
-
-    max-width: 600px;
-
     line-height: 1.6;
 }
 
@@ -74,27 +94,22 @@
 ================================= */
 
 .pricing-section {
-    padding: 110px 0 0 20px;
+    padding: 34px 24px;
 
-    background: var(--bg);
+    background: transparent;
     color: var(--txt);
 }
 
 .exterior-section {
-    background: #020d2c;
+    background: transparent;
 }
 
 .pricing-heading {
-    text-align: center;
-
-    max-width: 680px;
-
-    margin: 0 auto 55px;
+    margin: 0 auto 26px;
 }
 
 .pricing-heading h2 {
     font-size: clamp(2.2rem, 4vw, 3.5rem);
-
     margin: 14px 0;
 
     font-weight: 800;
@@ -114,7 +129,7 @@
 
 .pricing-grid {
     display: grid;
-    gap: 20px;
+    gap: 18px;
     align-items: stretch;
 }
 
@@ -143,8 +158,8 @@
     display: flex;
     flex-direction: column;
 
-    min-height: 550px;
-    padding: 32px 30px;
+    min-height: 0;
+    padding: 28px 26px;
 
     background: linear-gradient(
         145deg,
@@ -194,7 +209,7 @@
 ================================= */
 
 .price-card-top {
-    padding-bottom: 10px;
+    padding-bottom: 4px;
     border-bottom: none;
 }
 
@@ -206,21 +221,23 @@
     font-weight: 800;
     letter-spacing: 2px;
 
-    margin-bottom: 12px;
+    margin-bottom: 6px;
 }
 
 .price-card h3 {
     color: #ffffff;
     font-size: 1.55rem;
     font-weight: 750;
-
-    margin-bottom: 12px;
+    line-height: 1.2;
+    margin: 0 0 6px;
 }
 
 .package-description {
     color: var(--mut);
     font-size: .9rem;
-    min-height: 28px;
+    min-height: 0;
+    line-height: 1.4;
+    margin: 0 0 8px;
 }
 
 
@@ -232,12 +249,12 @@
     gap: 8px;
 
     color: #c3e1ff;
-    font-size: 3rem;
+    font-size: 2.7rem;
     font-weight: 800;
     line-height: 1;
 
     letter-spacing: -2px;
-    margin: 0 0 25px;
+    margin: 0 0 12px;
 }
 
 .price span {
@@ -291,10 +308,10 @@
     display: flex;
     flex-direction: column;
 
-    gap: 14px;
+    gap: 8px;
 
     padding: 0;
-    margin: 0 0 28px;
+    margin: 0 0 14px;
 
     flex-grow: 1;
 }
@@ -309,8 +326,8 @@
 
     color: #d3e2f8;
 
-    font-size: .98rem;
-    line-height: 1.55;
+    font-size: .9rem;
+    line-height: 1.4;
 }
 
 
@@ -353,10 +370,10 @@
     align-items: center;
 
     width: 100%;
-    min-height: 57px;
+    min-height: 46px;
 
     margin-top: auto;
-    padding: 14px 18px;
+    padding: 11px 16px;
 
     border: 1px solid rgba(156, 195, 255, 0.30);
     border-radius: 16px;
@@ -415,9 +432,9 @@
 ================================= */
 
 .extras-section {
-    padding: 10px 0;
+    padding: 12px 24px 34px;
 
-    background: var(--bg);
+    background: transparent;
 
     color: var(--txt);
 }
@@ -427,7 +444,7 @@
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 22px;
+    gap: 18px;
 }
 
 .extra-card {
@@ -435,9 +452,9 @@
 
     align-items: center;
 
-    gap: 20px;
+    gap: 16px;
 
-    padding: 25px;
+    padding: 18px;
 
     background: var(--card);
 
@@ -503,17 +520,7 @@
 ================================= */
 
 .subscription-section {
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(47, 123, 255, .16),
-            transparent 58%
-        ),
-        linear-gradient(
-            180deg,
-            #071a45,
-            #020b22
-        );
+    background: transparent;
 }
 
 .subscription-card .price {
@@ -525,7 +532,7 @@
 
     font-size: .82rem;
 
-    margin-top: 8px;
+    margin: 4px 0 0;
 }
 
 .normal-price del {
@@ -541,7 +548,7 @@
 
     text-align: center;
 
-    margin-top: 35px;
+    margin-top: 22px;
 }
 
 
@@ -550,8 +557,7 @@
 ================================= */
 
 .pricing-cta {
-    padding: 100px 0;
-
+    padding: 25px 0;
     text-align: center;
 
     background:
@@ -563,6 +569,7 @@
         #000b2b;
 
     color: var(--txt);
+    border-radius: 80px;
 }
 
 .pricing-cta h2 {
@@ -595,19 +602,39 @@
 
     .price-card:last-child:nth-child(odd) {
         grid-column: 1 / -1;
+        width: min(100%, calc((100% - 20px) / 2));
+        justify-self: center;
     }
 
 }
 
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
 
     .pricing-hero {
-        padding: 125px 20px 70px 24px;
+        min-height: calc(100svh - 68px);
+        padding: 40px 20px;
     }
 
     .pricing-hero h1 {
+        font-size: clamp(2.4rem, 9vw, 3.5rem);
         letter-spacing: -1.5px;
+    }
+
+    .pricing-hero-text {
+        font-size: 1rem;
+    }
+
+    .pricing-section {
+        padding: 30px 18px;
+    }
+
+    .extras-section {
+        padding: 16px 18px 30px;
+    }
+
+    .pricing-cta {
+        padding: 70px 20px;
     }
 
     .three-columns,
@@ -618,11 +645,12 @@
 
     .price-card:last-child:nth-child(odd) {
         grid-column: auto;
+        width: auto;
     }
 
     .price-card {
         min-height: auto;
-        padding: 28px 24px;
+        padding: 20px 18px;
     }
 
     .price-card h3 {
@@ -630,11 +658,11 @@
     }
 
     .price {
-        font-size: 2.7rem;
+        font-size: 2.5rem;
     }
 
     .package-features {
-        gap: 12px;
+        gap: 8px;
     }
 
     .package-btn {
@@ -652,10 +680,32 @@
     }
 
     .pricing-heading {
-        margin-bottom: 38px;
+        margin-bottom: 24px;
     }
 
 }
 
+@media (max-width: 380px) {
+
+    .price-card {
+        padding: 20px 16px;
+    }
+
+    .price {
+        font-size: 2.4rem;
+    }
+
+    .popular-badge {
+        top: 16px;
+        right: 16px;
+        padding: 7px 10px;
+        font-size: .68rem;
+    }
+
+    .pricing-cta h2 {
+        font-size: 2.2rem;
+    }
+
+}
 
 
