@@ -523,6 +523,10 @@
     background: transparent;
 }
 
+.subscription-section .pricing-grid {
+    grid-auto-rows: 1fr;
+}
+
 .subscription-card .price {
     font-size: 2.4rem;
 }
@@ -645,7 +649,8 @@
 
     .price-card:last-child:nth-child(odd) {
         grid-column: auto;
-        width: auto;
+        width: 100%;
+        justify-self: stretch;
     }
 
     .price-card {
