@@ -823,12 +823,14 @@ button {
     }
 
     .nav {
-        position: fixed;
-        inset: 68px 0 auto;
+        position: absolute;
+        inset: 100% 0 auto;
+        z-index: 1;
 
         display: block;
 
         width: 100%;
+        margin: 0;
 
         background: rgba(0, 9, 31, .97);
         backdrop-filter: blur(14px);
