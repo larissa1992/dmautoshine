@@ -4,6 +4,29 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
+    const burger = document.getElementById("burger");
+    const nav = document.getElementById("nav");
+
+    if (burger && nav) {
+        burger.addEventListener("click", () => {
+            const isOpen = burger.getAttribute("aria-expanded") === "true";
+
+            burger.classList.toggle("active", !isOpen);
+            nav.classList.toggle("open", !isOpen);
+            burger.setAttribute("aria-expanded", String(!isOpen));
+            burger.setAttribute("aria-label", isOpen ? "Åbn menu" : "Luk menu");
+        });
+
+        nav.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                burger.classList.remove("active");
+                nav.classList.remove("open");
+                burger.setAttribute("aria-expanded", "false");
+                burger.setAttribute("aria-label", "Åbn menu");
+            }
+        });
+    }
+
     // =================================
     // LIGHTBOX GALLERY
     // =================================

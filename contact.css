@@ -293,7 +293,7 @@ ul{
 .fld input, .fld select, .fld textarea
  {
     width: 100%;
-    font-family:Verdana, sans-serif;
+    font-family: Verdana, sans-serif;
     color: var(--ink);
     background: #f7faff;
     border: 1.5px solid #cfdcf7;

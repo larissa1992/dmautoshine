@@ -24,7 +24,7 @@
                     <li><a href="contact.html" class="nav-cta">Book tid</a></li>
             </nav>    
             <!--Burger button-->
-            <button class="burger" id="burger" aria-label="Åbn menu" aria-expanded="false" aria-controls="nav">
+            <button class="burger" id="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="nav">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -82,22 +82,5 @@
    
 
 </section>
-
-
- <script>
-    const burger = document.getElementById("burger");
-    const nav = document.getElementById("nav");
-
-    burger.addEventListener("click", () => {
-
-    const isOpen = burger.getAttribute("aria-expanded") === "true";
-
-    burger.classList.toggle("active", !isOpen);
-    nav.classList.toggle("open", !isOpen);
-
-    burger.setAttribute("aria-expanded", !isOpen);
-    burger.setAttribute("aria-label", isOpen ? "Åbn menu" : "Luk menu");});
-</script>
-
 </body>
 </html>
