@@ -222,10 +222,9 @@ body {
 */
 
 .hero-home {
-    min-height: 100vh;
-
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
     position: relative;
-
     display: flex;
     align-items: center;
 
@@ -267,7 +266,7 @@ body {
     position: relative;
     z-index: 2;
 
-    padding-top: 40px;
+    padding-top: 20px;
 }
 
 
@@ -498,7 +497,7 @@ body {
     }
 
     .hero-content {
-        padding-top: 80px;
+        padding-top: 20px;
     }
 
     .hero-title {
@@ -578,6 +577,163 @@ h1 .gradient-text {
     color: transparent;
 }
 
+/* =================================
+   D.M. AUTOSHINE — SYNCHRONIZED CAR WASH
+   The clean image and blue bar move left-to-right
+   from one shared animation progress value.
+================================= */
+
+@property --wash-progress {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
+@property --wash-bar-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+.hero-home {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Image layer: above hero background, below hero content. */
+.car-wash {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    --wash-progress: 0%;
+    --wash-bar-opacity: 0;
+}
+
+.car-wash__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Initially hide the clean image; reveal it from left to right. */
+.car-wash__clean {
+    clip-path: inset(0 calc(100% - var(--wash-progress)) 0 0);
+    will-change: clip-path;
+}
+
+/* Dark overlay keeps the hero text readable. */
+.car-wash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 9, 31, .88) 0%,
+            rgba(0, 9, 31, .56) 42%,
+            rgba(0, 9, 31, .08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 9, 31, .45),
+            transparent 55%
+        );
+}
+
+/* Blue bar sits exactly on the moving reveal edge. */
+.car-wash__bar {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    left: var(--wash-progress);
+    opacity: var(--wash-bar-opacity);
+    transform: translateX(-50%);
+    background: #cfe5ff;
+    box-shadow:
+        0 0 12px 3px rgba(207, 229, 255, .8),
+        0 0 34px 8px rgba(207, 229, 255, .45);
+    will-change: left, opacity;
+}
+
+/* One animation value keeps the reveal edge and bar exactly aligned. */
+.car-wash.is-cleaning {
+    animation: reveal-car-wash 8s linear forwards;
+}
+
+@keyframes reveal-car-wash {
+    0% {
+        --wash-progress: 0%;
+        --wash-bar-opacity: 0;
+    }
+
+    2% {
+        --wash-progress: 2%;
+        --wash-bar-opacity: 1;
+    }
+
+    98% {
+        --wash-progress: 98%;
+        --wash-bar-opacity: 1;
+    }
+
+    100% {
+        --wash-progress: 100%;
+        --wash-bar-opacity: 0;
+    }
+}
+
+/* Mobile image crop. */
+@media (max-width: 768px) {
+    .car-wash__image {
+        object-position: 58% center;
+    }
+
+    .car-wash::after {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0, 9, 31, .78),
+                rgba(0, 9, 31, .28)
+            ),
+            linear-gradient(
+                0deg,
+                rgba(0, 9, 31, .55),
+                transparent 65%
+            );
+    }
+}
+
+/* Reduced-motion accessibility. */
+@media (prefers-reduced-motion: reduce) {
+    .car-wash__clean {
+        clip-path: inset(0);
+    }
+
+    .car-wash__bar {
+        display: none;
+    }
+
+    .car-wash.is-cleaning {
+        animation: none;
+    }
+}
+
+.car-wash.is-static-clean .car-wash__clean {
+    clip-path: inset(0);
+}
+
+.car-wash.is-static-clean .car-wash__bar {
+    display: none;
+}
 
 /* =================================
    9. EYEBROW / STATUS INDICATOR

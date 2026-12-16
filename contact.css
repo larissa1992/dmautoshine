@@ -174,10 +174,7 @@ ul{
    Keeps content centred on the page.
 */
 
-.wrap {
-    width: min(1160px, 100% - 40px);
-    margin-inline: auto;
-}
+
 
 
 /*
@@ -296,7 +293,7 @@ ul{
 .fld input, .fld select, .fld textarea
  {
     width: 100%;
-    font: 1rem Inter;
+    font-family:Verdana, sans-serif;
     color: var(--ink);
     background: #f7faff;
     border: 1.5px solid #cfdcf7;

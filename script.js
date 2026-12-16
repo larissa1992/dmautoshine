@@ -1,133 +1,213 @@
 // =================================
-// LIGHTBOX GALLERY
+// INITIALIZE AFTER HTML IS LOADED
 // =================================
 
-const galleryImages = document.querySelectorAll(".gallery-item img");
+document.addEventListener("DOMContentLoaded", async () => {
 
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightbox-image");
-const lightboxCounter = document.getElementById("lightbox-counter");
+    // =================================
+    // LIGHTBOX GALLERY
+    // =================================
 
-const closeButton = document.querySelector(".lightbox-close");
-const prevButton = document.querySelector(".lightbox-arrow.prev");
-const nextButton = document.querySelector(".lightbox-arrow.next");
+    const galleryImages = document.querySelectorAll(".gallery-item img");
 
-let currentImageIndex = 0;
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCounter = document.getElementById("lightbox-counter");
 
+    const closeButton = document.querySelector(".lightbox-close");
+    const prevButton = document.querySelector(".lightbox-arrow.prev");
+    const nextButton = document.querySelector(".lightbox-arrow.next");
 
-// Open lightbox
+    let currentImageIndex = 0;
 
-function openLightbox(index) {
+    // Only initialize lightbox if all required elements exist
+    if (
+        galleryImages.length > 0 &&
+        lightbox &&
+        lightboxImage &&
+        lightboxCounter &&
+        closeButton &&
+        prevButton &&
+        nextButton
+    ) {
 
-    currentImageIndex = index;
+        // Open lightbox
+        function openLightbox(index) {
 
-    updateLightbox();
+            currentImageIndex = index;
 
-    lightbox.classList.add("active");
+            updateLightbox();
 
-    document.body.style.overflow = "hidden";
+            lightbox.classList.add("active");
 
-}
+            document.body.style.overflow = "hidden";
+        }
 
+        // Update image
+        function updateLightbox() {
 
-// Update image
+            const image = galleryImages[currentImageIndex];
 
-function updateLightbox() {
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
 
-    const image = galleryImages[currentImageIndex];
+            lightboxCounter.textContent =
+                `${currentImageIndex + 1} / ${galleryImages.length}`;
+        }
 
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
+        // Close lightbox
+        function closeLightbox() {
 
-    lightboxCounter.textContent =
-        `${currentImageIndex + 1} / ${galleryImages.length}`;
+            lightbox.classList.remove("active");
 
-}
+            document.body.style.overflow = "";
+        }
 
+        // Next image
+        function nextImage() {
 
-// Close lightbox
+            currentImageIndex =
+                (currentImageIndex + 1) % galleryImages.length;
 
-function closeLightbox() {
+            updateLightbox();
+        }
 
-    lightbox.classList.remove("active");
+        // Previous image
+        function prevImage() {
 
-    document.body.style.overflow = "";
+            currentImageIndex =
+                (currentImageIndex - 1 + galleryImages.length)
+                % galleryImages.length;
 
-}
+            updateLightbox();
+        }
 
+        // Click gallery images
+        galleryImages.forEach((image, index) => {
 
-// Next image
+            image.addEventListener("click", () => {
+                openLightbox(index);
+            });
 
-function nextImage() {
+        });
 
-    currentImageIndex =
-        (currentImageIndex + 1) % galleryImages.length;
+        // Button events
+        closeButton.addEventListener("click", closeLightbox);
 
-    updateLightbox();
+        nextButton.addEventListener("click", nextImage);
 
-}
+        prevButton.addEventListener("click", prevImage);
 
+        // Close when clicking outside the image
+        lightbox.addEventListener("click", (event) => {
 
-// Previous image
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
 
-function prevImage() {
+        });
 
-    currentImageIndex =
-        (currentImageIndex - 1 + galleryImages.length)
-        % galleryImages.length;
+        // Keyboard navigation
+        document.addEventListener("keydown", (event) => {
 
-    updateLightbox();
+            if (!lightbox.classList.contains("active")) return;
 
-}
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
 
+            if (event.key === "ArrowRight") {
+                nextImage();
+            }
 
-// Click gallery images
+            if (event.key === "ArrowLeft") {
+                prevImage();
+            }
 
-galleryImages.forEach((image, index) => {
+        });
 
-    image.addEventListener("click", () => {
-        openLightbox(index);
-    });
-
-});
-
-
-// Button events
-
-closeButton.addEventListener("click", closeLightbox);
-
-nextButton.addEventListener("click", nextImage);
-
-prevButton.addEventListener("click", prevImage);
-
-
-// Close when clicking outside the image
-
-lightbox.addEventListener("click", (event) => {
-
-    if (event.target === lightbox) {
-        closeLightbox();
     }
 
-});
 
+    // =================================
+    // CAR WASH ANIMATION
+    // =================================
 
-// Keyboard navigation
+    const carWash = document.querySelector(".car-wash");
 
-document.addEventListener("keydown", (event) => {
+    if (!carWash) return;
 
-    if (!lightbox.classList.contains("active")) return;
+    const dirtyImage = carWash.querySelector(".car-wash__dirty");
+    const cleanImage = carWash.querySelector(".car-wash__clean");
 
-    if (event.key === "Escape") {
-        closeLightbox();
+    if (!dirtyImage || !cleanImage) return;
+
+    // Wait until both images are fully loaded and decoded
+    async function prepareImage(image) {
+        try {
+            if (!image.complete) {
+                await new Promise((resolve, reject) => {
+                    image.addEventListener("load", resolve, { once: true });
+                    image.addEventListener("error", reject, { once: true });
+                });
+            }
+
+            if (!image.naturalWidth) {
+                throw new Error("Image failed to load");
+            }
+
+            if (image.decode) {
+                await image.decode();
+            }
+
+        } catch (error) {
+            console.error("Car wash image error:", error);
+            throw error;
+        }
     }
 
-    if (event.key === "ArrowRight") {
-        nextImage();
-    }
+    try {
+        await Promise.all([
+            prepareImage(dirtyImage),
+            prepareImage(cleanImage)
+        ]);
 
-    if (event.key === "ArrowLeft") {
-        prevImage();
+        // Respect reduced motion
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+            carWash.classList.add("is-ready", "is-static-clean");
+            return;
+        }
+
+        function startCarWash() {
+
+            carWash.classList.remove("is-cleaning");
+
+            // Reset animation
+            void carWash.offsetWidth;
+
+            carWash.classList.add("is-cleaning");
+        }
+
+        carWash.addEventListener("animationend", (event) => {
+            if (event.animationName !== "reveal-car-wash") return;
+
+            window.setTimeout(startCarWash, 3500);
+        });
+
+        // Make the images visible
+        carWash.classList.add("is-ready");
+
+        // Wait for browser rendering before starting
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                startCarWash();
+            });
+        });
+
+    } catch (error) {
+        console.error("Car wash animation could not start:", error);
     }
 
 });
